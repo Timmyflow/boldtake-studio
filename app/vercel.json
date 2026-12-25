@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "cd site/metrics && bun install --frozen-lockfile --ignore-scripts",
+  "installCommand": "bun install --frozen-lockfile --ignore-scripts",
   "buildCommand": "bun scripts/build-site.mjs",
   "outputDirectory": "dist",
   "redirects": [

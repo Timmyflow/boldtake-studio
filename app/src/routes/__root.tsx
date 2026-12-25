@@ -135,7 +135,7 @@ function NotFoundComponent() {
     </main>
   );
 }
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   useEffect(() => {
     reportHiggsfieldError(error, { boundary: "root" });
