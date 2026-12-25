@@ -1,6 +1,28 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "tanstack-start",
-  "buildCommand": "bun run build",
-  "installCommand": "bun install --frozen-lockfile"
+  "framework": null,
+  "installCommand": "bun --version",
+  "buildCommand": "bun scripts/build-site.mjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.boldtake.studio" }], "destination": "https://boldtake.studio/:path*", "permanent": true },
+    { "source": "/app/:path*", "destination": "/", "permanent": true },
+    { "source": "/assets/films/:file", "destination": "/media/films/:file", "permanent": true },
+    { "source": "/assets/:file(opening-perfume.mp4|crystal-clean-poster.webp|crystal-clean-preview.mp4|lays-poster.webp|lays-preview.mp4|lemon-final-poster.webp|lemon-final-preview.mp4|lemon-process-reference.webp|nonstop-poster.webp|nonstop-preview.mp4|perfume-time-poster.webp|sport-key.webp|preview-0.mp4)", "destination": "/media/:file", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+    }
+  ]
 }

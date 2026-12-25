@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <meta name="theme-color" content="#101110" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1" />
+    <!-- SITE_METADATA -->
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/media/set-phone.webp"
+      media="(prefers-reduced-motion:no-preference) and (max-width:760px) and (orientation:portrait)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/media/set-wide.webp"
+      media="(prefers-reduced-motion:no-preference) and (aspect-ratio > 6/5)"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/media/cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/media/perfume-time-poster.webp" as="image" />
+    <link
+      rel="preload"
+      href="/media/latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      // Keep the first composition stable while the WebGL scene warms up.
+      if (
+        !location.hash &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        document.documentElement.classList.add("opening");
+        setTimeout(
+          () => document.documentElement.classList.remove("opening"),
+          3200,
+        );
+      }
+    </script>
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/depth.css" />
+    <link rel="stylesheet" href="/space.css" />
+    <link rel="stylesheet" href="/apres.css" />
+    <link
+      rel="preload"
+      as="script"
+      href="/space.js"
+      media="(prefers-reduced-motion: no-preference)"
+    />
+    <script defer src="/vendor/gsap.min.js"></script>
+    <script defer src="/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="/works.js"></script>
+    <script defer src="/depth.js"></script>
+    <script defer src="/signals.js"></script>
+    <script defer src="/studio.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="ne" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24">
+        <path d="M2 12h19M13 4l8 8-8 8" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M5 19 19 5" />
+      </symbol>
+      <symbol id="ig" viewBox="0 0 24 24">
+        <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2" />
+        <circle cx="12" cy="12" r="4.65" />
+        <circle cx="17.8" cy="6.2" r=".6" fill="currentColor" />
+      </symbol>
+      <symbol id="tg" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M21.7 4.9 18.8 19q-.4 2-2 1L11 15.7q-1.2-.9.1-2L17 8q.6-.7-.3-.3l-8.4 5.4q-.9.6-2 .3l-4.1-1.3q-1.8-.6.5-1.6L20 3.6Q22 3 21.7 4.9Z"
+        />
+      </symbol>
+    </svg>
+    <div id="arrival" aria-hidden="true"></div>
+    <canvas id="space" aria-hidden="true"></canvas>
+    <header id="head">
+      <a class="brand" href="#top" aria-label="BOLDTAKE — на початок"
+        >BOLD<i></i><span>TAKE</span></a
+      >
+      <nav aria-label="Головне меню">
+        <a href="#work">Роботи</a><a href="#services">Послуги</a
+        ><a href="#pricing">Вартість</a><a href="#faq">Питання</a>
+      </nav>
+      <div class="actions">
+        <button
+          id="mode"
+          hidden
+          aria-pressed="true"
+          aria-label="Об’ємна сцена"
+          title="Перемкнути режим руху"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg
+          ><span>3D</span>
+        </button>
+        <a
+          class="icon ig"
+          aria-label="Instagram BOLDTAKE"
+          href="https://www.instagram.com/boldtake.studio/"
+          target="_blank"
+          rel="noopener"
+          ><svg><use href="#ig" /></svg></a
+        ><a class="pill magnet" href="#contact"
+          >Обговорити проєкт <svg><use href="#ne" /></svg></a
+        ><button id="burger" aria-label="Відкрити меню" aria-haspopup="dialog">
+          <b></b><b></b>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <section id="cinema" aria-label="Шоуріл і роботи">
+        <div id="work"></div>
+        <div class="theatre">
+          <div class="aura"></div>
+          <div class="set" aria-hidden="true">
+            <div class="grid-plane ceiling"></div>
+            <div class="grid-plane floor"></div>
+            <div class="vanish"></div>
+            <div class="tracks"></div>
+          </div>
+          <div class="wings"></div>
+          <div class="glimmer"></div>
+          <div class="center">
+            <div class="shot">
+              <div class="optics">
+                <img
+                  class="still"
+                  src="/media/perfume-time-poster.webp"
+                  alt="Героїня з флаконом парфумів"
+                  fetchpriority="high"
+                />
+                <video
+                  id="film"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="/media/perfume-time-poster.webp"
+                  aria-hidden="true"
+                ></video>
+              </div>
+              <div class="freeze">
+                <img src="/media/perfume-time-poster.webp" alt="" />
+              </div>
+              <div class="shade"></div>
+              <div class="blade"><b></b></div>
+            </div>
+          </div>
+          <div class="flyby" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="launch"
+            data-play="0"
+            aria-label="Дивитися ролик «Після дощу»"
+            tabindex="-1"
+          >
+            <span class="disc lime"><i class="tri"></i></span>
+          </button>
+          <div class="hero">
+            <div class="intro">
+              <p class="tag">Студія AI-відеореклами</p>
+              <h1>
+                <span class="mask first"><span>Затримати</span></span
+                ><span class="mask"
+                  ><em>погляд<span>.</span></em></span
+                >
+              </h1>
+              <p class="promise">
+                Створюємо рекламні ролики для брендів, продуктів і нерухомості.
+              </p>
+              <button class="watch" data-play="0">
+                <span class="disc lime magnet"><i class="tri"></i></span
+                >Дивитися ролик
+              </button>
+            </div>
+            <div class="bar">
+              <a href="#work" class="down"
+                ><svg><use href="#right" /></svg> До робіт</a
+              >
+              <div class="credit">
+                <strong>Після дощу</strong><small>Парфумерія · Концепт</small>
+              </div>
+              <button class="disc pause" aria-label="Пауза прев’ю"></button>
+            </div>
+          </div>
+          <div class="gallery" inert>
+            <div class="ghead">
+              <h2>Роботи</h2>
+              <div class="tools">
+                <label class="filter"
+                  ><select id="filter" aria-label="Виберіть задачу">
+                    <option>Усі роботи</option>
+                    <option>Передати настрій</option>
+                    <option>Показати дію</option>
+                    <option>Відчути простір</option>
+                    <option>Розсмішити</option></select
+                  ><span>Усі роботи</span><svg><path d="m6 9 6 6 6-6" /></svg
+                ></label>
+                <button
+                  id="grid"
+                  class="icon"
+                  aria-label="Усі роботи сіткою"
+                  aria-haspopup="dialog"
+                >
+                  <svg>
+                    <path
+                      d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="gfoot">
+              <div class="gcaption" aria-live="polite">
+                <button id="workTitle"></button><small id="workInfo"></small>
+              </div>
+              <div class="ticks"></div>
+              <a class="match link" href="#contact"
+                >Хочу схожий ролик <svg><use href="#ne" /></svg
+              ></a>
+              <div class="arrows">
+                <button class="disc pause" aria-label="Пауза прев’ю"></button
+                ><button class="disc prev" aria-label="Попередня робота">
+                  <svg><use href="#right" /></svg></button
+                ><button class="disc next" aria-label="Наступна робота">
+                  <svg><use href="#right" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="hit" aria-label="Дивитися поточну роботу" inert>
+            <span class="disc"><i class="tri"></i></span>
+            <span id="intent"></span>
+          </button>
+        </div>
+      </section>
+      <section id="cut" aria-label="Три режисерські рішення для одного аромату">
+        <div id="approach"></div>
+        <div class="bench">
+          <div class="plates" aria-hidden="true"></div>
+          <div class="takeCopy">
+            <div class="takeLabel">
+              <span>Парфуми · Режисерський задум</span>
+              <button type="button" data-view="paris" hidden>Роздивитися вулицю<svg aria-hidden="true"><use href="#ne" /></svg></button>
+              <button type="button" data-view="lake" hidden>Роздивитися берег<svg aria-hidden="true"><use href="#ne" /></svg></button>
+            </div>
+            <div class="directions">
+              <div>
+                <h2>Один аромат.<br /><em>Три світи.</em></h2>
+                <p>
+                  Промінь проходить крізь бурштинове скло. Камера наближається
+                  до першої краплі.
+                </p>
+              </div>
+              <div aria-hidden="true">
+                <h2>Місто<br /><em>завмирає.</em></h2>
+                <p>
+                  Мить після розпилення. Краплі зависають у повітрі. Світло
+                  вітрин відбивається в кожній із них.
+                </p>
+              </div>
+              <div aria-hidden="true">
+                <h2>Дощ летить<br /><em>угору.</em></h2>
+                <p>
+                  Флакон зависає над озером. Краплі здіймаються до неба й
+                  збираються навколо сонця.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="takeControls">
+            <div class="takeTrack" role="group" aria-label="Обрати подачу">
+              <button aria-pressed="true">Студія</button
+              ><button aria-pressed="false">Кіно</button
+              ><button aria-pressed="false">Сюрреалізм</button>
+              <i aria-hidden="true"></i>
+            </div>
+            <button class="takeBrief">
+              Хочу таку подачу <svg><use href="#ne" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="services" class="paper pad">
+        <div class="rule"></div>
+        <div class="servHead">
+          <p class="tag">Послуги</p>
+          <h2>Що будемо <em>рекламувати?</em></h2>
+        </div>
+        <div class="serviceBody">
+          <div class="stack">
+            <div class="stackArt"></div>
+            <button class="watch sample">
+              <span class="disc"><i class="tri"></i></span><span>Імпульс</span>
+            </button>
+          </div>
+          <div class="choices">
+            <article>
+              <button aria-expanded="true" aria-controls="s0">
+                Товар або послугу<i></i>
+              </button>
+              <div id="s0">
+                <div>
+                  <p>
+                    Створимо рекламний ролик від ідеї до звуку. Покажемо
+                    фактуру, дію чи результат, який важко пояснити словами.
+                  </p>
+                  <a href="#contact" class="link"
+                    >Обговорити ролик <svg><use href="#ne" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+            <article>
+              <button aria-expanded="false" aria-controls="s1">
+                Бренд у соцмережах<i></i>
+              </button>
+              <div id="s1" inert>
+                <div>
+                  <p>
+                    Підготуємо серію для Instagram, TikTok або Meta Ads. Ви
+                    зможете протестувати різні перші секунди й акценти в межах
+                    однієї кампанії.
+                  </p>
+                  <a href="#contact" class="link"
+                    >Обговорити серію <svg><use href="#ne" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+            <article>
+              <button aria-expanded="false" aria-controls="s2">
+                Нерухомість<i></i>
+              </button>
+              <div id="s2" inert>
+                <div>
+                  <p>
+                    Перетворимо ваші рендери на прогулянку будинком або
+                    інтер’єром. Заздалегідь погодимо ракурси та деталі, які
+                    мають залишитися точними.
+                  </p>
+                  <a href="#contact" class="link"
+                    >Обговорити проєкт <svg><use href="#ne" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="pricing" class="pad">
+        <div id="ribbon" aria-hidden="true"></div>
+        <div class="priceintro">
+          <p class="tag">Вартість</p>
+          <h2>Один ролик<br /><em>чи серія?</em></h2>
+          <p class="body">
+            У ціні — сценарій, генерація відео, монтаж, звук і одна хвиля
+            правок.
+          </p>
+        </div>
+        <div class="prices">
+          <div class="tabs" role="group" aria-label="Обсяг замовлення">
+            <button aria-pressed="true" aria-controls="priceList">
+              <i aria-hidden="true"></i>Один ролик
+            </button>
+            <button aria-pressed="false" aria-controls="priceList">
+              <i aria-hidden="true"></i>Пакети
+            </button>
+          </div>
+          <div class="formatLine">
+            <span>Формат</span>
+            <div
+              class="formats"
+              role="group"
+              aria-label="Формат кожного ролика"
+            >
+              <button
+                type="button"
+                aria-pressed="true"
+                aria-label="Вертикальний 9:16"
+              >
+                <i></i>9:16
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-label="Горизонтальний 16:9"
+              >
+                <i></i>16:9
+              </button>
+              <button type="button" aria-pressed="false">Обидва</button>
+            </div>
+          </div>
+          <p class="surcharge"></p>
+          <div
+            id="priceList"
+            class="offers"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+          <p class="terms"></p>
+          <a href="#contact" class="link unsure"
+            >Порадьте, що обрати <svg><use href="#ne" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="faq" class="pad">
+        <div class="rule"></div>
+        <div class="ask">
+          <h2>Є <em>питання?</em></h2>
+          <a href="#contact" class="link"
+            >Запитати у студії <svg><use href="#ne" /></svg
+          ></a>
+        </div>
+        <div class="questions"></div>
+      </section>
+      <section id="contact" aria-labelledby="briefTitle">
+        <div class="scene">
+          <div class="viewfinder" aria-hidden="true">
+            <img loading="lazy" src="/media/evening.webp" alt="" />
+            <div class="finder"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <button
+            type="button"
+            id="chooseExample"
+            aria-haspopup="dialog"
+            aria-controls="index"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 18h7m-3.5-3.5v7"
+              />
+            </svg>
+            <span>Обрати приклад</span>
+          </button>
+          <div class="sceneCopy">
+            <h2>
+              Тепер<br /><em>ваш кадр<span>.</span></em>
+            </h2>
+          </div>
+        </div>
+        <div class="brief paper">
+          <h2 id="briefTitle" tabindex="-1">Обговорімо <em>ролик.</em></h2>
+          <p class="brief-note">
+            Розкажіть про проєкт. Запропонуємо ідею, вартість і термін.
+          </p>
+          <form>
+            <div id="reference" aria-live="polite"></div>
+            <div class="editOrder" hidden>
+              <div class="formatSlot"></div>
+              <a class="link" href="#pricing"
+                >Змінити вибір <svg><use href="#ne" /></svg
+              ></a>
+            </div>
+            <label
+              >Що рекламуємо?<select name="subject" id="subject">
+                <option>Товар або послугу</option>
+                <option>Бренд у соцмережах</option>
+                <option>Нерухомість</option>
+                <option>Інше</option>
+              </select></label
+            >
+            <label
+              >Про ваш проєкт<textarea
+                name="idea"
+                rows="2"
+                maxlength="1100"
+                id="idea"
+                placeholder="Що за продукт і для кого? Можна додати посилання."
+              ></textarea>
+            </label>
+            <details>
+              <summary>Додати бюджет і терміни <i></i></summary>
+              <div>
+                <label
+                  >Бюджет, грн<input
+                    name="budget"
+                    id="budget"
+                    inputmode="numeric"
+                    maxlength="55"
+                    placeholder="Напр. 15 000" /></label
+                ><label
+                  >Термін<input
+                    name="date"
+                    id="deadline"
+                    maxlength="65"
+                    placeholder="До 15 травня"
+                /></label>
+              </div>
+            </details>
+            <div class="sendRow">
+              <a
+                class="pill magnet"
+                href="https://t.me/lmaze22"
+                rel="noopener"
+                target="_blank"
+                id="send"
+                aria-describedby="draftStatus"
+              >
+                Обговорити в Telegram
+                <span
+                  ><svg><use href="#tg" /></svg
+                ></span>
+              </a>
+              <button
+                type="button"
+                id="copyBrief"
+                aria-label="Скопіювати текст заявки"
+                title="Скопіювати текст заявки"
+              >
+                <svg viewBox="0 0 24 24">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path
+                    d="M15.5 4.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h.5"
+                  />
+                </svg>
+              </button>
+            </div>
+            <small id="draftStatus" role="status"
+              >У Telegram відкриється чернетка. Надсилаєте ви.</small
+            >
+            <textarea
+              id="manualCopy"
+              readonly
+              hidden
+              aria-label="Текст заявки для копіювання"
+              rows="5"
+            ></textarea>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="pad">
+      <div class="foot">
+        <div class="social">
+          <a
+            class="disc"
+            aria-label="Instagram"
+            href="https://www.instagram.com/boldtake.studio/"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#ig" /></svg></a
+          ><a
+            class="disc"
+            aria-label="Telegram"
+            href="https://t.me/lmaze22"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#tg" /></svg></a
+          ><a href="tel:+380679468439">+380 67 946 84 39</a>
+        </div>
+        <a class="link up" href="#top"
+          >Нагору <svg><use href="#right" /></svg
+        ></a>
+      </div>
+      <div
+        class="site-pages"
+        role="navigation"
+        aria-label="Портфоліо та послуги"
+      >
+        <a href="/roboty/">Каталог робіт</a>
+        <a href="/poslugy/produktova-videoreklama/">Продуктова відеореклама</a>
+        <a href="/poslugy/video-dlia-nerukhomosti/">Відео для нерухомості</a>
+      </div>
+      <a class="word" href="#top" aria-label="BOLDTAKE — повернутися нагору"
+        ><span>BOLD</span><i></i><span>TAKE</span></a
+      >
+      <div class="foot">
+        <small>© BOLDTAKE 2026</small
+        ><small>Студія AI-відеореклами · Україна</small>
+      </div>
+    </footer>
+    <dialog id="menu" aria-label="Меню">
+      <div class="rail">
+        <a href="#top" class="brand">BOLD<i></i>TAKE</a
+        ><button class="disc close" aria-label="Закрити меню">
+          <svg><use href="#cross" /></svg>
+        </button>
+      </div>
+      <nav>
+        <a href="#work">Роботи</a><a href="#approach">Три світи</a
+        ><a href="#services">Послуги</a><a href="#pricing">Вартість</a
+        ><a href="#faq">Питання</a><a href="#contact">Контакти</a>
+      </nav>
+      <div class="social">
+        <a
+          href="https://www.instagram.com/boldtake.studio/"
+          target="_blank"
+          rel="noopener"
+          >Instagram ↗</a
+        ><a href="https://t.me/lmaze22" target="_blank" rel="noopener"
+          >Telegram ↗</a
+        >
+      </div>
+    </dialog>
+    <dialog id="index" aria-label="Усі роботи">
+      <div class="rail">
+        <h2>Усі роботи</h2>
+        <a class="catalogue-link" href="/roboty/">Каталог ↗</a>
+        <button class="disc close" aria-label="Закрити сітку">
+          <svg><use href="#cross" /></svg>
+        </button>
+      </div>
+      <div class="posters"></div>
+    </dialog>
+    <dialog id="player" aria-labelledby="movieTitle">
+      <div class="rail">
+        <button class="backFilm">
+          <svg><use href="#right" /></svg>До робіт
+        </button>
+        <button class="link" id="copy">
+          Копіювати посилання <svg><use href="#ne" /></svg>
+        </button>
+        <button class="disc close" aria-label="Закрити відео" autofocus>
+          <svg><use href="#cross" /></svg>
+        </button>
+      </div>
+      <div class="houseLights" aria-hidden="true"><i></i></div>
+      <div class="projection">
+        <div class="movie">
+          <div class="gate">
+            <video
+              playsinline
+              controls
+              preload="none"
+              aria-labelledby="movieTitle"
+            ></video>
+            <div class="filmWipe" aria-hidden="true"><canvas></canvas></div>
+            <i class="filmEdge" aria-hidden="true"></i>
+          </div>
+          <div class="buffer" role="status" hidden>
+            <span></span><button type="button">Повторити</button>
+          </div>
+        </div>
+        <div class="filmNotes">
+          <div class="filmHeading">
+            <h2 id="movieTitle"></h2>
+            <small></small>
+          </div>
+          <div class="takes" role="group" aria-label="Перейти до кадру"></div>
+          <div class="arrows">
+            <button class="disc prev" aria-label="Попередній ролик">
+              <svg><use href="#right" /></svg>
+            </button>
+            <button class="disc next" aria-label="Наступний ролик">
+              <svg><use href="#right" /></svg>
+            </button>
+            <button class="pill" id="want">
+              Хочу схожий ролик <svg><use href="#ne" /></svg>
+            </button>
+          </div>
+          <div class="treatment">
+            <p class="task"></p>
+            <p class="idea"></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

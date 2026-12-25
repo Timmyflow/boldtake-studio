@@ -1,0 +1,299 @@
+/* Gallery and court overlap for one continuous dolly. The section heights are
+   the physical scroll distances, so browser scrolling remains native. */
+main {
+  --runway: 224svh;
+}
+#cinema {
+  --approach: 118svh;
+  --rest: 57svh;
+
+  height: calc(100dvh + var(--approach) + var(--rest) + var(--runway));
+}
+#approach {
+  position: absolute;
+  top: var(--runway);
+  left: 0;
+  height: 0;
+}
+#work {
+  top: var(--approach);
+  bottom: auto;
+}
+#cut {
+  margin-top: calc(-100dvh - var(--runway));
+  height: calc(100dvh + var(--runway) + 106svh);
+  background: none;
+  pointer-events: none;
+}
+.bench {
+  opacity: 0;
+  isolation: isolate;
+}
+.bench.ready {
+  opacity: 1;
+}
+.bench.docked {
+  pointer-events: auto;
+}
+.paperback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+}
+.screen {
+  transform-origin: center;
+  isolation: isolate;
+}
+.monitor {
+  z-index: 2;
+}
+.screen.flying {
+  box-shadow:
+    0 0 0 1px #f6ffc752,
+    0 0 26px #8ec9ff30;
+  will-change: transform;
+}
+.lead,
+.steps {
+  position: relative;
+}
+.theatre {
+  background: radial-gradient(
+    ellipse 70% 56% at 50% 50%,
+    #32352d,
+    #101110 70%,
+    #090a09
+  );
+}
+.theatre .aura {
+  opacity: 0.36;
+}
+.flyby,
+.tracks,
+.set,
+.vanish,
+.grid-plane,
+.runlight,
+.negative,
+.cut-rail {
+  position: absolute;
+  pointer-events: none;
+}
+.set,
+.flyby,
+.tracks {
+  inset: 0;
+  overflow: hidden;
+}
+.flyby {
+  z-index: 4;
+}
+.set,
+.flyby,
+.tracks,
+.glimmer {
+  pointer-events: none;
+}
+.set {
+  opacity: 0;
+}
+.set:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 62% 55% at 50% 51%,
+    #94c6ff66,
+    #18467318 68%,
+    transparent
+  );
+  opacity: var(--cool, 0);
+}
+.vanish {
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 49%, #edffa523, transparent 42%);
+  mix-blend-mode: screen;
+  opacity: 0.74;
+}
+.grid-plane {
+  left: -40%;
+  width: 180%;
+  height: 135%;
+  background:
+    linear-gradient(90deg, transparent 49.9%, #cafa4f19 50%, transparent 50.1%),
+    repeating-linear-gradient(90deg, #dddeda22 0 1px, transparent 1px 6.25%),
+    repeating-linear-gradient(0deg, #f0ffea16 0 1px, transparent 1px 8.33%);
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    black 32%,
+    #0006 72%,
+    transparent
+  );
+  mask-image: linear-gradient(transparent, black 32%, #0006 72%, transparent);
+  transform-origin: 50% 0;
+}
+.floor {
+  top: 58%;
+}
+.ceiling {
+  bottom: 58%;
+  transform-origin: 50% 100%;
+  opacity: 0.67;
+}
+.runlight {
+  width: 1px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  background: linear-gradient(
+    transparent,
+    #e9edd65c 27%,
+    #dde4cc18 50%,
+    #e9edd65c 73%,
+    transparent
+  );
+}
+.negative {
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #161914;
+  box-shadow:
+    0 0 0 1px #ffffff38,
+    0 26px 46px #0006;
+}
+
+.negative:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    #f9ffd128,
+    transparent 28%,
+    transparent 75%,
+    #0407046b
+  );
+  border-left: 1px solid #d6fb4769;
+}
+.cut-rail {
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 80%;
+  background: linear-gradient(
+    transparent,
+    #d7ff46 35%,
+    #d7ff46 65%,
+    transparent
+  );
+  box-shadow: 0 0 13px #d6fb4755;
+}
+.cut-rail:after {
+  content: "";
+  position: absolute;
+  inset: 44% -2px;
+  background: #edff9f;
+  box-shadow: 0 0 16px #edff9f88;
+}
+.wings {
+  perspective: var(--lens, 1200px);
+}
+.wing {
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px #ffffff24,
+    0 10px 30px #0006;
+  -webkit-box-reflect: below 7px linear-gradient(transparent 63%, #0003);
+}
+.wing:after {
+  border: 1px solid #eaffb328;
+}
+.frame-line {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px #e2ff8d80,
+    0 0 15px #d5fa471a;
+  opacity: 0;
+}
+.theatre .echo {
+  position: absolute;
+  inset: 100% 0 auto;
+  width: 100%;
+  height: 66%;
+  object-fit: cover;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(transparent 45%, #0004);
+  opacity: 0.65;
+}
+#head.in-flight:not(.solid) {
+  background: linear-gradient(#0a0d0cc2, transparent);
+}
+#head.in-flight:not(.solid) a:not(.pill) {
+  text-shadow: 0 2px 14px #0008;
+}
+@media (max-width: 760px) {
+  main {
+    --runway: 194svh;
+  }
+  #cinema {
+    --approach: 103svh;
+    --rest: 53svh;
+  }
+  #cut {
+    height: calc(100dvh + var(--runway) + 91svh);
+  }
+  .negative {
+    box-shadow: 0 0 0 1px #ffffff25;
+  }
+}
+/* Follow mobile browser chrome with the viewport. Scroll distances
+   stay in svh so collapsing the toolbar never advances the timeline. */
+@supports (height: 100dvh) {
+  .theatre,
+  .bench {
+    height: 100dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main {
+    --runway: 0svh;
+  }
+  .theatre {
+    height: 100svh;
+  }
+  #cinema {
+    --approach: 100svh;
+    --rest: 0svh;
+
+    height: 200svh;
+  }
+  #cut {
+    pointer-events: auto;
+    margin-top: 0;
+    height: auto;
+  }
+  .bench {
+    opacity: 1;
+    height: auto;
+  }
+  .set,
+  .flyby,
+  .frame-line {
+    display: none;
+  }
+}
+.screen:after {
+  opacity: var(--shade, 1);
+}
+.theatre .negative img {
+  object-position: 50% 50%;
+}

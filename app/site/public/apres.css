@@ -1,0 +1,377 @@
+/* One scroll interval brings us through the back of the gallery.
+   The camera follows for the entire remaining interval. */
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    --runway: 108svh;
+  }
+  #cut {
+    /* The street alone receives another 22svh. The original rail and
+       the added span are measured together, even with phone chrome. */
+    --street-travel: 22;
+    height: calc(100dvh + var(--runway) + (325 + var(--street-travel)) * 1svh);
+  }
+  .bench {
+    height: 100dvh;
+  }
+}
+#cut .bench {
+  color: var(--white);
+  text-align: left;
+}
+.plates {
+  position: absolute;
+  inset: 0;
+  background: #131211 center / cover no-repeat;
+}
+.spatial .plates {
+  display: none;
+}
+html:not(.spatial) .bench.ready .plates[data-set="0"] {
+  background-image: url(/media/apres/frame-0.webp);
+}
+html:not(.spatial) .bench.ready .plates[data-set="1"] {
+  background-image: url(/media/apres/frame-1.webp);
+}
+html:not(.spatial) .bench.ready .plates[data-set="2"] {
+  background-image: url(/media/apres/frame-2.webp);
+}
+html:not(.spatial) .bench.ready .plates[data-set="3"] {
+  background-image: url(/media/apres/frame-3.webp);
+}
+html:not(.spatial) .bench.ready .plates[data-set="4"] {
+  background-image: url(/media/apres/frame-4.webp);
+}
+html:not(.spatial) .bench.ready .plates[data-set="5"] {
+  background-image: url(/media/apres/frame-5.webp);
+}
+@media (orientation: portrait) {
+  html:not(.spatial) .bench.ready .plates[data-set="0"] {
+    background-image: url(/media/apres/portrait-0.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="1"] {
+    background-image: url(/media/apres/portrait-1.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="2"] {
+    background-image: url(/media/apres/portrait-2.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="3"] {
+    background-image: url(/media/apres/portrait-3.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="4"] {
+    background-image: url(/media/apres/portrait-4.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="5"] {
+    background-image: url(/media/apres/portrait-5.webp);
+  }
+}
+@media (min-aspect-ratio: 19/10) {
+  html:not(.spatial) .bench.ready .plates[data-set="0"] {
+    background-image: url(/media/apres/wide-0.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="1"] {
+    background-image: url(/media/apres/wide-1.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="2"] {
+    background-image: url(/media/apres/wide-2.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="3"] {
+    background-image: url(/media/apres/wide-3.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="4"] {
+    background-image: url(/media/apres/wide-4.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="5"] {
+    background-image: url(/media/apres/wide-5.webp);
+  }
+}
+@media (orientation: portrait) and (max-aspect-ratio: 3/5) {
+  .plates {
+    background-position: 50% 16%;
+  }
+}
+@media (orientation: portrait) and (min-aspect-ratio: 3/5) {
+  html:not(.spatial) .bench.ready .plates[data-set="0"] {
+    background-image: url(/media/apres/tablet-0.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="1"] {
+    background-image: url(/media/apres/tablet-1.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="2"] {
+    background-image: url(/media/apres/tablet-2.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="3"] {
+    background-image: url(/media/apres/tablet-3.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="4"] {
+    background-image: url(/media/apres/tablet-4.webp);
+  }
+  html:not(.spatial) .bench.ready .plates[data-set="5"] {
+    background-image: url(/media/apres/tablet-5.webp);
+  }
+}
+.bench:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #08070591, transparent 57%),
+    linear-gradient(0deg, #090806bd, transparent 25%);
+  opacity: var(--veil, 0);
+}
+.takeCopy,
+.takeControls {
+  position: absolute;
+  z-index: 1;
+  left: var(--pad);
+  right: var(--pad);
+}
+.takeCopy {
+  top: 48%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.takeLabel {
+  font-weight: 480;
+  letter-spacing: -0.023em;
+  font-size: clamp(14px, 1.12vw, 24px);
+  line-height: 1.3;
+  display: flex;
+  text-shadow: 0 1px 6px #0c0d0d8c;
+  align-items: center;
+  gap: 0.6em;
+}
+.takeLabel button {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  text-shadow: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.27em;
+  text-decoration-color: #ffffff80;
+}
+.takeLabel button:before {
+  content: "";
+  position: absolute;
+  inset: 50% -8px auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.takeLabel svg {
+  width: 1em;
+  height: 1em;
+  color: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .takeLabel svg {
+    transition: transform 0.24s ease-out;
+  }
+}
+.takeLabel button:is(:hover, :focus-visible) {
+  color: var(--lime);
+  text-decoration-color: currentColor;
+}
+.takeLabel button:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+.takeLabel:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--lime);
+  border-radius: 50%;
+}
+.directions {
+  display: grid;
+  align-items: start;
+}
+.directions > div {
+  grid-area: 1/1;
+  min-width: 0;
+  opacity: 0;
+}
+.directions h2 {
+  font-size: min(7.35vw, 12.6svh);
+  font-weight: 500;
+  letter-spacing: -0.078em;
+  line-height: 0.98;
+  text-wrap: nowrap;
+  margin: 0.31em 0 0.32em -0.055em;
+}
+.directions h2 em {
+  font-weight: 400;
+  letter-spacing: -0.07em;
+}
+.directions p {
+  font-size: clamp(16px, 1.29vw, 26px);
+  letter-spacing: -0.018em;
+  font-weight: 440;
+  line-height: 1.44;
+  max-width: min(33vw, 36ch);
+  text-wrap: pretty;
+  text-shadow: 0 1px 8px #0303019e;
+}
+.takeControls {
+  bottom: max(5.7svh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+}
+.takeTrack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(36vw, 59ch);
+  border-bottom: 1px solid #ffffff55;
+}
+.takeTrack i {
+  position: absolute;
+  height: 2px;
+  left: 0;
+  width: 33.3333%;
+  bottom: -1px;
+  background: var(--lime);
+  pointer-events: none;
+}
+.takeTrack button {
+  font-size: clamp(15px, 1.17vw, 23px);
+  min-height: 46px;
+  text-align: center;
+  color: #dededb;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+.takeTrack button[aria-pressed="true"] {
+  color: var(--lime);
+}
+.takeBrief {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  padding: 0 1.3em;
+  min-height: clamp(48px, 3.86vw, 74px);
+  font-weight: 550;
+  font-size: clamp(15px, 1.13vw, 22px);
+  border-radius: 100px;
+  color: var(--ink);
+  background: var(--lime);
+  transition: background-color 150ms ease;
+}
+.takeBrief svg {
+  transition: transform 200ms var(--out);
+  width: 1.05em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .takeTrack button:hover {
+    color: white;
+  }
+  .takeBrief:hover {
+    background: var(--white);
+  }
+  .takeBrief:hover svg {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+@media (orientation: portrait), (max-width: 740px) and (min-height: 560px) {
+  .bench:after {
+    background: linear-gradient(
+      0deg,
+      #080706f7 0%,
+      #080706e3 23%,
+      #08070688 42%,
+      #08070600 51%
+    );
+  }
+  .takeCopy {
+    top: auto;
+    bottom: max(138px, 18svh);
+    transform: none;
+  }
+  .takeLabel {
+    font-size: clamp(13px, 2.15svh, 18px);
+  }
+  .directions h2 {
+    font-size: min(12.2vw, 6.55svh);
+    margin-block: 0.24em 0.29em;
+  }
+  .directions p {
+    max-width: 38ch;
+    font-size: clamp(15px, 2svh, 23px);
+    line-height: 1.3;
+  }
+  .takeControls {
+    bottom: max(3.6svh, env(safe-area-inset-bottom));
+    gap: 1.6svh;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .takeTrack {
+    width: 100%;
+  }
+  .takeTrack button {
+    font-size: clamp(14px, 1.94svh, 20px);
+    text-align: center;
+  }
+  .takeBrief {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 46px;
+  }
+}
+@media (max-height: 690px) and (orientation: portrait) {
+  .directions p {
+    display: none;
+  }
+  .takeCopy {
+    bottom: 135px;
+  }
+  .takeLabel {
+    font-size: 13px;
+  }
+  .takeControls {
+    bottom: 16px;
+  }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  .takeLabel {
+    font-size: 14px;
+  }
+  .takeLabel:has(span:not([hidden])) {
+    display: none;
+  }
+  .directions p {
+    font-size: 14px;
+    max-width: 35vw;
+  }
+  .takeControls {
+    bottom: 4svh;
+  }
+  .takeTrack {
+    width: 46vw;
+  }
+  .takeTrack button {
+    font-size: 14px;
+  }
+  .takeCopy {
+    top: 47%;
+  }
+  .directions h2 {
+    font-size: min(6vw, 10.5svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bench {
+    position: relative;
+    height: max(100svh, 560px) !important;
+  }
+  .takeBrief:hover svg {
+    transform: none;
+  }
+  #approach {
+    top: 0;
+  }
+}
