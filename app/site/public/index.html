@@ -30,6 +30,13 @@
       href="/media/set-wide.webp"
       media="(prefers-reduced-motion:no-preference) and (aspect-ratio > 6/5)"
     />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/media/set-tablet.webp"
+      media="(prefers-reduced-motion:no-preference) and (max-aspect-ratio:6/5) and ((min-width:761px) or (orientation:landscape))"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
@@ -68,6 +75,7 @@
       rel="preload"
       as="script"
       href="/space.js"
+      fetchpriority="low"
       media="(prefers-reduced-motion: no-preference)"
     />
     <script defer src="/vendor/gsap.min.js"></script>
@@ -188,16 +196,14 @@
           </button>
           <div class="hero">
             <div class="intro">
-              <p class="tag">Студія AI-відеореклами</p>
-              <h1>
+              <p class="tag">BOLDTAKE Studio · Україна</p>
+              <p class="hero-title">
                 <span class="mask first"><span>Затримати</span></span
-                ><span class="mask"
+                > <span class="mask"
                   ><em>погляд<span>.</span></em></span
                 >
-              </h1>
-              <p class="promise">
-                Створюємо рекламні ролики для брендів, продуктів і нерухомості.
               </p>
+              <h1 class="promise">AI-реклама та рекламні ролики для брендів і нерухомості</h1>
               <button class="watch" data-play="0">
                 <span class="disc lime magnet"><i class="tri"></i></span
                 >Дивитися ролик
@@ -332,8 +338,9 @@
               <div id="s0">
                 <div>
                   <p>
-                    Створимо рекламний ролик від ідеї до звуку. Покажемо
-                    фактуру, дію чи результат, який важко пояснити словами.
+                    Створимо <a class="context" href="/poslugy/produktova-videoreklama/">відеорекламу товару з фото</a>.
+                    Покажемо продукт у русі, як кросівок у ролику
+                    <a class="context" href="/roboty/impulse/">«Імпульс»</a>.
                   </p>
                   <a href="#contact" class="link"
                     >Обговорити ролик <svg><use href="#ne" /></svg
@@ -348,9 +355,9 @@
               <div id="s1" inert>
                 <div>
                   <p>
-                    Підготуємо серію для Instagram, TikTok або Meta Ads. Ви
-                    зможете протестувати різні перші секунди й акценти в межах
-                    однієї кампанії.
+                    Зробимо два початки для <a class="context" href="/poslugy/reklama-reels/">реклами в Reels і TikTok</a>.
+                    Подивіться, як працює контраст у
+                    <a class="context" href="/roboty/nonstop/">Non Stop</a>.
                   </p>
                   <a href="#contact" class="link"
                     >Обговорити серію <svg><use href="#ne" /></svg
@@ -365,9 +372,9 @@
               <div id="s2" inert>
                 <div>
                   <p>
-                    Перетворимо ваші рендери на прогулянку будинком або
-                    інтер’єром. Заздалегідь погодимо ракурси та деталі, які
-                    мають залишитися точними.
+                    Створимо <a class="context" href="/poslugy/video-dlia-nerukhomosti/">відео з рендерів</a>.
+                    Погодимо ракурси й проведемо глядача від вікна до басейну, як у
+                    <a class="context" href="/roboty/yako-villas/">YAKO Villas</a>.
                   </p>
                   <a href="#contact" class="link"
                     >Обговорити проєкт <svg><use href="#ne" /></svg
@@ -384,8 +391,8 @@
           <p class="tag">Вартість</p>
           <h2>Один ролик<br /><em>чи серія?</em></h2>
           <p class="body">
-            У ціні — сценарій, генерація відео, монтаж, звук і одна хвиля
-            правок.
+            У вартість <a class="context" href="/poslugy/ai-videoreklama/">AI-відео на замовлення</a>
+            входять сценарій, генерація, монтаж, звук і одна хвиля правок.
           </p>
         </div>
         <div class="prices">
@@ -427,8 +434,8 @@
             class="offers"
             aria-live="polite"
             aria-atomic="true"
-          ></div>
-          <p class="terms"></p>
+          ><!-- SINGLE_OFFERS --></div>
+          <p class="terms">3–10 днів на ролик. Точну суму погодимо до початку роботи.</p>
           <a href="#contact" class="link unsure"
             >Порадьте, що обрати <svg><use href="#ne" /></svg
           ></a>
@@ -442,7 +449,36 @@
             >Запитати у студії <svg><use href="#ne" /></svg
           ></a>
         </div>
-        <div class="questions"></div>
+        <div class="questions">
+          <article>
+            <button aria-expanded="false" aria-controls="a0">Що потрібно для старту?<i></i></button>
+            <div id="a0" inert><div><p>Опишіть продукт, аудиторію і майданчик, де вийде реклама. Додайте логотип, фото або рендери й кілька прикладів, які вам подобаються.</p></div></div>
+          </article>
+          <article>
+            <button aria-expanded="false" aria-controls="a1">А якщо ще немає сценарію?<i></i></button>
+            <div id="a1" inert><div><p>Розкажіть, що має запам’ятати глядач. Ми запропонуємо ідею, напишемо сценарій і покажемо ключові кадри до початку виробництва.</p></div></div>
+          </article>
+          <article>
+            <button aria-expanded="false" aria-controls="a2">Скільки коштує ролик?<i></i></button>
+            <div id="a2" inert><div><p>Від 5 000 грн за 10–15 секунд або від 10 000 грн за 20–30 секунд. Пакети стартують від 9 000 грн. Узгодимо точну суму, коли визначимо обсяг роботи.</p></div></div>
+          </article>
+          <article>
+            <button aria-expanded="false" aria-controls="a3">Коли отримаю готове відео?<i></i></button>
+            <div id="a3" inert><div><p>Один ролик зазвичай займає від 3 до 10 днів залежно від складності. Для серії складаємо окремий графік.</p></div></div>
+          </article>
+          <article>
+            <button aria-expanded="false" aria-controls="a4">Скільки правок входить у вартість?<i></i></button>
+            <div id="a4" inert><div><p>Одна хвиля правок. Зберіть коментарі в один список. Якщо знадобляться ще зміни, погодимо доплату до їх внесення.</p></div></div>
+          </article>
+          <article>
+            <button aria-expanded="false" aria-controls="a5">Можна працювати з рендерами?<i></i></button>
+            <div id="a5" inert><div><p>Так. Для архітектурного ролика беремо ваші матеріали. Узгоджуємо ракурси, рух камери та деталі будинку, які мають залишитися без змін.</p></div></div>
+          </article>
+          <article>
+            <button aria-expanded="false" aria-controls="a6">Як отримати відео у двох форматах?<i></i></button>
+            <div id="a6" inert><div><p>До старту обираємо вертикальний 9:16 або горизонтальний 16:9. Якщо потрібні обидва, доплата за другий формат — 4 000 грн за ролик. Нові версії оцінюємо окремо.</p></div></div>
+          </article>
+        </div>
       </section>
       <section id="contact" aria-labelledby="briefTitle">
         <div class="scene">
@@ -589,6 +625,8 @@
         aria-label="Портфоліо та послуги"
       >
         <a href="/roboty/">Каталог робіт</a>
+        <a href="/poslugy/ai-videoreklama/">AI-відео на замовлення</a>
+        <a href="/poslugy/reklama-reels/">Реклама в Reels</a>
         <a href="/poslugy/produktova-videoreklama/">Продуктова відеореклама</a>
         <a href="/poslugy/video-dlia-nerukhomosti/">Відео для нерухомості</a>
       </div>

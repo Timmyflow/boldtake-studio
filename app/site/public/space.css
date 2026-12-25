@@ -81,6 +81,7 @@
   max-width: 59vw;
 }
 .promise {
+  font-weight: inherit;
   font-size: clamp(16px, 1.35vw, 25px);
   max-width: 36ch;
   line-height: 1.42;
@@ -88,11 +89,11 @@
   letter-spacing: -0.022em;
   color: #efefe6;
 }
-:is(.spatial, .opening) .intro h1 {
+:is(.spatial, .opening) .intro .hero-title {
   font-size: min(8.9vw, 14.4svh);
   margin-bottom: 0.22em;
 }
-:is(.spatial, .opening) .intro h1 em {
+:is(.spatial, .opening) .intro .hero-title em {
   padding-left: 0.28em;
 }
 :is(.spatial, .opening) .hero,
@@ -256,7 +257,7 @@
     right: var(--pad);
     max-width: none;
   }
-  :is(.spatial, .opening) .intro h1 {
+  :is(.spatial, .opening) .intro .hero-title {
     font-size: min(14.8vw, 8.6svh);
     margin: 0.2em 0 0.22em -0.05em;
   }
@@ -372,7 +373,7 @@
   :is(.spatial, .opening) .intro .disc {
     height: 40px;
   }
-  :is(.spatial, .opening) .intro h1 {
+  :is(.spatial, .opening) .intro .hero-title {
     font-size: 8svh;
   }
   :is(.spatial, .opening) .promise {
@@ -397,7 +398,7 @@
     top: 49%;
     max-width: 54vw;
   }
-  :is(.spatial, .opening) .intro h1 {
+  :is(.spatial, .opening) .intro .hero-title {
     font-size: 13svh;
   }
 }
@@ -499,7 +500,7 @@
     linear-gradient(90deg, #050a1057, transparent 56%),
     linear-gradient(transparent 81%, #0708087d);
 }
-:is(.spatial, .opening) .intro h1 {
+:is(.spatial, .opening) .intro .hero-title {
   letter-spacing: -0.076em;
 }
 .spatial .gallery {
@@ -636,7 +637,7 @@
     animation: enter-details 0.48s var(--out) both;
   }
   .opening .intro .promise {
-    animation-delay: 0.16s;
+    animation: offer-in 0.5s var(--out);
   }
   .opening .intro .watch {
     animation-delay: 0.22s;
@@ -650,6 +651,9 @@
   .opening .brand i {
     animation: enter-mark 0.58s var(--out) both;
   }
+}
+@keyframes offer-in {
+  from { opacity: 0.82; transform: translateY(8px); }
 }
 @keyframes enter-title {
   from {
@@ -1667,4 +1671,16 @@ body:has(#player[open]) #head {
   #index .rail h2 {
     font-size: min(7.7vw, 32px);
   }
+}
+
+.context {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.19em;
+  text-decoration-thickness: 1px;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.context:is(:hover, :focus-visible) {
+  color: var(--ink, #101110);
+  background-color: var(--lime);
 }

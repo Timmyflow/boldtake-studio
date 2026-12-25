@@ -14,7 +14,25 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const json = (o) => JSON.stringify(o).replaceAll("<", "\\u003c");
-const firstPublished = {}; // Supply confirmed, per-work publication dates, never build timestamps.
+const { published, services, notes, ai, social, product, property } = require("./editorial.cjs");
+// Share the price source with the interactive calculator, without running the UI.
+const source = fs.readFileSync("dist/studio.js", "utf8");
+const [singles, packages] = JSON.parse(
+  source.match(/const offers = (\[[\s\S]*?\n\]);/)[1].replace(/,\s*(?=\])/g, ""),
+);
+const home = fs.readFileSync("dist/index.html", "utf8");
+fs.writeFileSync(
+  "dist/index.html",
+  home.replace(
+    "<!-- SINGLE_OFFERS -->",
+    singles
+      .map(
+        ([name, price, desc, cuts]) =>
+          `<a href="#contact" class="offer"><span class="clipLength" aria-hidden="true"><i class="cut-${cuts[0]}"></i></span><strong>${esc(name)}</strong><small>${esc(desc)}</small><span class="num">від <b>${price.toLocaleString("uk-UA")}</b> грн</span><span class="disc"><svg><use href="#ne"/></svg></span></a>`,
+      )
+      .join("\n"),
+  ),
+);
 const sectors = [
   ["Краса й стиль", ["after-rain", "impulse"]],
   ["Авто й послуги", ["bmw", "auris"]],
@@ -35,43 +53,25 @@ const categories = [
   "Відео для котеджного містечка",
   "Реклама піци",
 ];
-const product = "/poslugy/produktova-videoreklama/",
-  property = "/poslugy/video-dlia-nerukhomosti/";
-const services = [
-  [
-    product,
-    "Рекламні ролики для товарів і брендів",
-    "Реклама продукту",
-    "Як показати аромат на екрані? У ролику «Після дощу» ми зупинили місто в мить, коли героїня наносить парфуми. Для вашого товару почнемо з однієї властивості, яку покупець має запам’ятати.",
-    "Фото з різних боків, логотип і макет етикетки. Вкажіть, які написи, пропорції чи відтінки мають точно збігатися зі зразком.",
-    "Погоджуємо крупний план продукту та кадр із логотипом. Перед монтажем звіряємо з оригіналом форму, колір і читабельність етикетки.",
-    ["after-rain", "lemon-serve", "impulse"],
-    "product",
-  ],
-  [
-    property,
-    "Відео для забудовників з рендерів ЖК",
-    "Відео для нерухомості",
-    "Куди виходять вікна і як від будинку пройти до басейну? Складаємо маршрут із ваших рендерів, щоб покупець відчув масштаб простору ще до перегляду на місці.",
-    "Рендери фасадів та інтер’єрів, генплан або схему ділянки. Позначте, що вже затверджено, а які деталі ще проєктуються.",
-    "Звіряємо вікна, поверховість, матеріали й оточення з вашими видами. Якщо для руху камери бракує ракурсу, просимо додатковий рендер або змінюємо маршрут.",
-    ["yako", "city", "crystal-hills"],
-    "realty",
-  ],
-];
-function page(
-  route,
-  title,
-  description,
-  image,
-  content,
-  work = null,
-  schema = null,
-) {
+function page(route, title, description, image, content, work = null, schema = null) {
   if (out.has(route)) throw Error(route);
   const dir = path.join("dist", route);
   fs.mkdirSync(dir, { recursive: true });
   out.set(route, work);
+  const crumbs = [
+    ["/", "BOLDTAKE"],
+    ...(work ? [["/roboty/", "Роботи"]] : []),
+    [route, work?.title || title],
+  ];
+  const hierarchy = {
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([href, name], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: base + href,
+    })),
+  };
   const html = `<!doctype html>
 <html lang="uk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -79,32 +79,32 @@ function page(
 <title>${esc(title)} | BOLDTAKE Studio</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${base + route}">
-<meta property="og:type" content="website"><meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="BOLDTAKE"><meta property="og:type" content="${work ? "video.other" : "website"}"><meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="${esc(title)} | BOLDTAKE Studio">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${base + route}"><meta property="og:image" content="${base}/${esc(image)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/cases.css">
-${schema ? '<script type="application/ld+json">' + json({ "@context": "https://schema.org", ...schema }) + "</script>" : ""}
+<script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": [schema, hierarchy] })}</script>
 <script defer src="/signals.js"></script><script defer src="/cases.js"></script></head>
 <body class="case-page">
 <div class="case-nav"><a href="/" class="brand" aria-label="BOLDTAKE на головну">BOLD<i></i>TAKE</a>
 <a class="return" href="${route === "/roboty/" ? "/#work" : "/roboty/"}">← ${route === "/roboty/" ? "До галереї" : "Усі роботи"}</a></div>
 <main>${content}</main>
 <div class="case-bottom" role="navigation" aria-label="Сторінки студії">
-<a href="/roboty/">Каталог робіт</a><a href="${product}">Реклама продукту</a><a href="${property}">Відео для нерухомості</a><a href="/#pricing">Вартість ↗</a>
+<a href="/roboty/">Каталог робіт</a><a href="${ai}">AI-відео на замовлення</a><a href="${social}">Реклама в Reels</a><a href="${product}">Реклама продукту</a><a href="${property}">Відео для нерухомості</a><a href="/#pricing">Вартість ↗</a>
 </div></body></html>`;
   fs.writeFileSync(path.join(dir, "index.html"), html + "\n");
 }
-const cards = (items) =>
+const cards = (items, captions) =>
   `<div class="collection">${items
     .map((w, i) => {
       if (sector(w) < 0) throw Error(w.id);
       return `<a class="piece" href="${workPath(w)}" data-sector="${sector(w)}">
    <span class="cover" style="--cover:shot-${w.id}"><img src="/${esc(w.poster)}" alt="" ${i > 2 ? 'loading="lazy"' : ""} decoding="async"><span aria-hidden="true">↗</span></span>
    <span class="piece-name">${esc(w.title)}</span>
-   <span class="piece-type">${categories[works.indexOf(w)]} <span>· ${w.seconds} с</span></span>
+   <span class="piece-type">${captions?.[i] || categories[works.indexOf(w)]} <span>· ${w.seconds} с</span></span>
    </a>`;
     })
     .join("\n")}</div>`;
@@ -134,18 +134,21 @@ for (const [i, w] of works.entries()) {
   const kind = categories[i],
     related = works.filter((x) => sector(w) === sector(x)),
     next = related[(related.indexOf(w) + 1) % related.length];
-  const uploadDate = firstPublished[w.id];
-  const schema = uploadDate
-    ? {
-        "@type": "VideoObject",
-        name: w.title,
-        description: w.idea,
-        thumbnailUrl: base + "/" + w.poster,
-        uploadDate,
-        contentUrl: base + "/" + w.video,
-        duration: "PT" + w.seconds + "S",
-      }
-    : null;
+  const uploadDate = published[w.id];
+  if (!uploadDate || !notes[w.id]) throw Error("Missing editorial data " + w.id);
+  const [target, note] = notes[w.id];
+  const schema = {
+    "@type": "VideoObject",
+    "@id": base + workPath(w) + "#video",
+    name: w.title + " — " + kind.toLowerCase(),
+    description: w.label + ". " + w.idea,
+    thumbnailUrl: base + "/" + w.poster,
+    uploadDate,
+    mainEntityOfPage: base + workPath(w),
+    contentUrl: base + "/" + w.video,
+    duration: "PT" + w.seconds + "S",
+    publisher: { "@type": "Organization", name: "BOLDTAKE", "@id": base + "/#organization" },
+  };
   page(
     workPath(w),
     w.title + " — " + kind.toLowerCase(),
@@ -167,51 +170,74 @@ for (const [i, w] of works.entries()) {
  <p class="purpose">${esc(w.task)}</p><p class="story">${esc(w.idea)}</p>
  <a class="brief-link" href="/?ref=${w.id}#contact">Обговорити схожий ролик <span>↗</span></a>
  </div></div>
+ <aside class="case-note"><p>${esc(note)}</p><a href="${target}">${services.find((s) => s.route === target).name} ↗</a></aside>
  <div class="see-next"><a href="${workPath(next)}"><small>Дивитися далі</small><span>${esc(next.title)} ↗</span></a></div>`,
     w,
     schema,
   );
 }
-for (const [
-  route,
-  title,
-  name,
-  intro,
-  materials,
-  control,
-  ids,
-  service,
-] of services) {
-  const items = ids.map((id) => works.find((w) => w.id === id));
+function compareIntros() {
+  return `<section class="concepts">
+    <h2 class="more-title">Два початки для Auris Clean</h2>
+    <p class="story">Дві ідеї монтажу з кадрів одного ролика. Натисніть на кадр, щоб побачити цей момент в оригіналі.</p>
+    <div class="cuts">
+      <a href="/roboty/auris/#shot-1"><img src="/media/stills/auris-0.webp" alt="Пляма перед чищенням">
+        <span><strong>Спершу пляма ↗</strong>Чи вдасться вивести червону пляму? Затримуємось на ній на секунду, потім у кадр входить насадка.</span></a>
+      <a href="/roboty/auris/#shot-2"><img src="/media/stills/auris-1.webp" alt="Чиста смуга на тканині">
+        <span><strong>Спершу результат ↗</strong>Відкриваємо ролик чистою смугою. На мить повертаємось до плями й показуємо прохід насадки повністю.</span></a>
+    </div>
+  </section>`;
+}
+for (const s of services) {
+  const items = s.ids.map((id) => works.find((w) => w.id === id));
+  const isSocial = s.route === social;
+  const choices = s.ids
+    .map((id, i) => `<option value="${id}">${esc(items[i].title)}</option>`)
+    .join("");
   page(
-    route,
-    title,
-    name +
-      " від BOLDTAKE. " +
-      materials +
-      " Приклади робіт і вартість виробництва від 5 000 грн.",
+    s.route,
+    s.title,
+    s.description,
     items[0].poster,
-    `<div class="offer-page"><div><p class="case-label">Студія AI-відеореклами</p><h1>${title}</h1><p>${intro}</p></div>
- <div class="offer-terms"><h2>Що надіслати</h2><p>${materials}</p>
- <h2>Що перевіряємо</h2><p>${control}</p>
- <h2>Вартість ролика</h2><p>10–15 с від 5 000 грн · 20–30 с від 10 000 грн</p>
- <p>У вартість входять сценарій, генерації, монтаж, звук і одна хвиля правок. Обираємо один формат, 9:16 або 16:9. Обидва формати разом коштують додатково 4 000 грн. Після перегляду матеріалів уточнимо кошторис і термін.</p>
- <a class="brief-link" href="/?service=${service}#contact">Обговорити проєкт <span>↗</span></a></div></div>
- <h2 class="more-title">Приклади робіт</h2>${cards(items)}`,
+    `<div class="offer-page"><div><p class="case-label">Студія AI-відеореклами</p>
+    <h1>${s.name}</h1><p class="purpose">${s.lead}</p>
+    <a class="featured" href="${workPath(items[0])}"><img src="/${items[0].poster}" alt=""><span>Дивитися ${esc(items[0].title)} ↗</span></a></div>
+    <div class="offer-terms"><h2>Що надіслати</h2><p>${s.materials}</p>
+    <h2>${s.question}</h2><p>${s.answer}</p><p>${s.detail}</p>
+    <h2>Вартість і строки</h2><p>${s.cost}</p>
+    <p>Сценарій, генерація відео, монтаж, звук та одна хвиля правок входять у вартість. Один ролик займає 3–10 днів. Строки серії погодимо окремо.</p>
+    <p>Один формат на вибір. Другий формат коштує додатково 4 000 грн за кожен ролик. <a href="/#pricing">Усі ціни ↗</a></p>
+    <form class="request" action="/#contact" method="get">
+      <input type="hidden" name="service" value="${s.key}">
+      <label>Приклад<select name="ref"><option value="">Обрати пізніше</option>${choices}</select></label>
+      <label>Формат<select name="ratio"><option value="">Порадьте</option><option value="vertical">9:16</option><option value="wide">16:9</option><option value="both">Обидва</option></select></label>
+      <button class="brief-link">${s.action} <span>↗</span></button>
+    </form></div></div>
+    ${isSocial ? compareIntros() : ""}
+    <h2 class="more-title">Приклади робіт</h2>${cards(items, s.captions)}`,
     null,
     {
       "@type": "Service",
-      name: title,
+      name: s.name,
+      description: s.description,
       areaServed: "UA",
-      provider: { "@id": base + "/#organization" },
-      url: base + route,
+      provider: { "@type": "Organization", name: "BOLDTAKE", "@id": base + "/#organization" },
+      url: base + s.route,
+      offers: [...singles.slice(0, isSocial ? 1 : 2), ...(isSocial ? [packages[0]] : [])].map(
+        ([name, minPrice]) => ({
+          "@type": "Offer",
+          name,
+          url: base + s.route,
+          priceSpecification: { "@type": "PriceSpecification", minPrice, priceCurrency: "UAH" },
+        }),
+      ),
     },
   );
 }
 const sitemap = [...out]
   .map(
     ([r, w]) =>
-      `<url><loc>${base + r}</loc>${
+      `<url><loc>${base + r}</loc><lastmod>2026-12-25</lastmod>${
         !w
           ? ""
           : `
@@ -220,6 +246,8 @@ const sitemap = [...out]
 <video:title>${esc(w.title)}</video:title>
 <video:description>${esc(w.task + " " + w.idea)}</video:description>
 <video:content_loc>${base}/${esc(w.video)}</video:content_loc>
+<video:duration>${w.seconds}</video:duration>
+<video:publication_date>${published[w.id]}</video:publication_date>
 </video:video>`
       }</url>`,
   )

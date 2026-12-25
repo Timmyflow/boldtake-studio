@@ -1,5 +1,6 @@
-// Compile the static Three Worlds site. Only dist/ is deployed.
+// Compile the static Three Worlds site. Vercel also serves api/activity.mjs.
 import assert from 'node:assert/strict';
+import { pages, works } from '../site/public/counts.js';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,12 +52,29 @@ writeFileSync('dist/robots.txt', preview
 const sitemap = read('dist/sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.equal(new Set(urls).size, urls.length);
-assert(urls.length >= 15);
+assert.deepEqual(new Set(urls), new Set(pages.map(p => new URL(p, studioUrl).href)));
+assert.equal((sitemap.match(/<video:video>/g) || []).length, works.length);
 for (const url of urls) {
   assert(url.startsWith(studioUrl) && url.endsWith('/'), url);
   const file = 'dist' + new URL(url).pathname + 'index.html';
   const html = read(file).replace('<!-- SITE_METADATA -->', () => head)
     .replace('</head>', '<link rel="icon" sizes="192x192" type="image/png" href="/icon-192.png">\n<link rel="manifest" href="/site.webmanifest">\n</head>');
+  assert.equal((html.match(/<h1[ >]/g) || []).length, 1, file);
+  assert(!html.includes('SINGLE_OFFERS'), file);
+  for (const [, href] of html.matchAll(/<a [^>]*?href="(\/[^"]*)"/g)) {
+    const link = new URL(href, studioUrl);
+    if (link.pathname.startsWith("/media/")) assert(existsSync("dist" + link.pathname), href);
+    else assert(urls.includes(studioUrl.slice(0, -1) + link.pathname), file + " " + href);
+  }
+  if (html.includes('data-work="')) {
+    const video = html.match(/data-work="([^"]+)" src="([^"]+)" poster="([^"]+)"/);
+    assert(video && works.includes(video[1]), file);
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    const item = data['@graph'].find(v => v['@type'] === 'VideoObject');
+    assert(item?.uploadDate && item.mainEntityOfPage === url, file);
+    assert.equal(item.contentUrl, new URL(video[2], studioUrl).href);
+    assert.equal(item.thumbnailUrl, new URL(video[3], studioUrl).href);
+  }
   assert(html.includes('rel="canonical" href="' + url + '"'), url);
   assert(html.includes(index) && !/noindex|vercel\.app|SITE_METADATA|\/atelier\/|marque\.(css|js)/i.test(html), file);
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)) JSON.parse(json);

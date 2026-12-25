@@ -160,8 +160,15 @@ function previewFor(i) {
     ? "media/mobile/" + clip.split("/").pop()
     : clip;
 }
+// Let the first still reach the compositor before decoding the muted preview.
+let previewReady = !document.documentElement.classList.contains("opening");
+if (!previewReady) requestAnimationFrame(() => requestAnimationFrame(() => {
+  previewReady = true;
+  sync();
+}));
 function sync() {
   const wanted =
+    previewReady &&
     visible &&
     !flight.pastScreens &&
     !document.hidden &&
@@ -1804,6 +1811,7 @@ const money = (value) => value.toLocaleString("uk-UA") + " грн";
 const ratios = ["9:16", "16:9", "9:16 і 16:9"];
 const total = (offer, aspect) =>
   offer[1] + (aspect === 2 ? extraFormat * offer[3].length : 0);
+let preferredRatio = null;
 let currentPricing = -1,
   reference = null,
   selection = null,
@@ -1830,6 +1838,7 @@ function description(offer, format) {
   );
 }
 function chooseOffer(offer) {
+  preferredRatio = null;
   selection = { offer, aspect };
   updateForm();
   if (location.hash !== "#contact") history.pushState(null, "", "#contact");
@@ -1925,49 +1934,7 @@ $(".editOrder a").addEventListener(
   true,
 );
 setPrice(0);
-const faq = [
-  [
-    "Що потрібно для старту?",
-    "Опишіть продукт, аудиторію і майданчик, де вийде реклама. Додайте логотип, фото або рендери й кілька прикладів, які вам подобаються.",
-  ],
-  [
-    "А якщо ще немає сценарію?",
-    "Розкажіть, що має запам’ятати глядач. Ми запропонуємо ідею, напишемо сценарій і покажемо ключові кадри до початку виробництва.",
-  ],
-  [
-    "Скільки коштує ролик?",
-    "Від 5 000 грн за 10–15 секунд або від 10 000 грн за 20–30 секунд. Пакети стартують від 9 000 грн. Узгодимо точну суму, коли визначимо обсяг роботи.",
-  ],
-  [
-    "Коли отримаю готове відео?",
-    "Один ролик зазвичай займає від 3 до 10 днів залежно від складності. Для серії складаємо окремий графік.",
-  ],
-  [
-    "Скільки правок входить у вартість?",
-    "Одна хвиля правок. Зберіть коментарі в один список. Якщо знадобляться ще зміни, погодимо доплату до їх внесення.",
-  ],
-  [
-    "Можна працювати з рендерами?",
-    "Так. Для архітектурного ролика беремо ваші матеріали. Узгоджуємо ракурси, рух камери та деталі будинку, які мають залишитися без змін.",
-  ],
-  [
-    "Як отримати відео у двох форматах?",
-    "До старту обираємо вертикальний 9:16 або горизонтальний 16:9. Якщо потрібні обидва, доплата за другий формат — 4 000 грн за ролик. Нові версії оцінюємо окремо.",
-  ],
-];
-faq.forEach(([q, a], i) => {
-  const el = document.createElement("article");
-  el.innerHTML =
-    '<button aria-expanded="false" aria-controls="a' +
-    i +
-    '">' +
-    q +
-    '<i></i></button><div id="a' +
-    i +
-    '" inert><div><p>' +
-    a +
-    "</p></div></div>";
-  $(".questions").append(el);
+$$(".questions article").forEach((el, i) => {
   $("button", el).onclick = () => {
     const open = $("button", el).getAttribute("aria-expanded") === "true";
     space?.answer(open ? -1 : i);
@@ -2008,6 +1975,8 @@ function updateForm() {
     });
   if (reference !== null)
     chip("Приклад — " + title(reference), () => (reference = null));
+  if (preferredRatio !== null)
+    chip("Формат — " + ratios[preferredRatio], () => (preferredRatio = null));
   editor.hidden = !selection;
   if (selection) {
     const { offer, aspect: format } = selection;
@@ -2084,6 +2053,7 @@ function updateDraft() {
       : "Рекламуємо " + v.subject.toLowerCase() + ".",
     reference !== null ? "Приклад — " + works[reference].title : "",
     direction !== null ? "Подача — " + stylesOfFilm[direction] : "",
+    preferredRatio !== null ? "Формат — " + ratios[preferredRatio] : "",
     selection ? description(selection.offer, selection.aspect) : "",
     v.idea.trim(),
     v.budget.trim()
@@ -2137,11 +2107,18 @@ function pickReference(i) {
 if (location.hash === "#contact") {
   const query = new URLSearchParams(location.search);
   const refIndex = works.findIndex((w) => w.id === query.get("ref"));
-  if (refIndex >= 0) pickReference(refIndex);
-  else if (query.get("service") === "realty") {
-    form.elements.subject.selectedIndex = 2;
-    updateForm();
+  const service = ["product", "social", "realty", "ai"].indexOf(query.get("service"));
+  if (service >= 0) {
+    form.elements.subject.selectedIndex = service === 3 ? 0 : service;
+    subjectChosen = true;
+    const preference = ["vertical", "wide", "both"].indexOf(query.get("ratio"));
+    if (preference >= 0) {
+      preferredRatio = preference;
+      setAspect(preference);
+    }
   }
+  if (refIndex >= 0) pickReference(refIndex);
+  else if (service >= 0) updateForm();
 }
 $(".match").addEventListener("click", () => pickReference(active), true);
 $("#want").onclick = () => {
@@ -2453,4 +2430,12 @@ function requestSpace() {
   document.head.append(js);
 }
 reduced.addEventListener("change", requestSpace);
-requestSpace();
+// Paint the poster and offer first. Deep links need the stage for positioning.
+if (location.hash || reduced.matches) requestSpace();
+else requestAnimationFrame(() => requestAnimationFrame(() => {
+  const start = () => {
+    if (!document.querySelector("script[data-space]")) requestSpace();
+  };
+  if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 300 });
+  else setTimeout(start, 0);
+}));

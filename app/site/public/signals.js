@@ -1,10 +1,16 @@
-// Preview only. No collector, cookies, form values, referrers or query strings.
+// Local events for the player and brief. Aggregate counts on the live domain only.
 (() => {
   const layer = (window.dataLayer ||= []);
+  if (location.hostname === "boldtake.studio" && !navigator.webdriver &&
+      navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl) {
+    import("/counts.js").then(m => m.setup()).catch(() => {});
+  }
   const video = document.querySelector("#player video,video[data-work]");
   let work, started, watched;
   function emit(event, id = work) {
-    layer.push(id ? { event, work_id: id } : { event });
+    const detail = id ? { event, work_id: id } : { event };
+    layer.push(detail);
+    document.dispatchEvent(new CustomEvent("studio-action", { detail }));
   }
   function view(id) {
     work = id;

@@ -65,6 +65,11 @@
     };
   }
   video.addEventListener("loadedmetadata", jump);
+  const shot = /^#shot-([1-3])$/.exec(location.hash);
+  if (shot && shots.children[shot[1] - 1]) {
+    pending = Number(shots.children[shot[1] - 1].dataset.sec);
+    jump();
+  }
   video.addEventListener("timeupdate", sync);
   sync();
 })();

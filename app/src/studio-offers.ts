@@ -1,8 +1,8 @@
 import { siteUrl } from './site-config';
 export const studioUrl = `${siteUrl}/`;
-export const studioTitle = "AI-відеореклама та рекламні ролики — BOLDTAKE";
+export const studioTitle = "AI-реклама та рекламні ролики на замовлення | BOLDTAKE Studio";
 export const studioDescription =
-  "Створюємо рекламні відеоролики для брендів, продуктів і нерухомості за допомогою ШІ. Сценарій, генерація, монтаж і звук. Від 5 000 грн.";
+  "Створюємо рекламні відео з фото товару та рендерів нерухомості. Від 5 000 грн за 10–15 секунд зі сценарієм, монтажем і звуком. Дивіться роботи BOLDTAKE.";
 export const videoPackages = [
   {
     name: "Два акценти",

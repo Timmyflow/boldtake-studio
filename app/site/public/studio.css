@@ -28,6 +28,7 @@
 }
 body,
 h1,
+.hero-title,
 h2,
 p,
 button,
@@ -104,6 +105,7 @@ svg {
   height: 0;
 }
 h1,
+.hero-title,
 h2,
 .word {
   line-height: 0.97;
@@ -416,17 +418,17 @@ nav a.current:after {
   top: 48%;
   transform: translateY(-50%);
 }
-h1 {
+.hero-title {
   margin: 0.22em 0 0.32em -0.05em;
   font-size: min(9.35vw, 16svh);
   line-height: 0.93;
   letter-spacing: -0.083em;
 }
-h1 em {
+.hero-title em {
   padding-left: 0.42em;
   font-size: 1.18em;
 }
-h1 em span,
+.hero-title em span,
 .scene em span {
   color: var(--lime);
 }
@@ -1799,7 +1801,7 @@ body:has(dialog[open]) {
   .tag {
     font-size: 14px;
   }
-  h1 {
+  .hero-title {
     font-size: min(15.15vw, 12svh);
     margin: 0.27em 0 0.54em -0.05em;
   }
@@ -2352,7 +2354,7 @@ body:has(dialog[open]) {
   .intro {
     top: 49%;
   }
-  h1 {
+  .hero-title {
     font-size: 14svh;
     margin: 0.2em 0;
   }
@@ -2515,7 +2517,7 @@ html {
   }
 }
 @media (min-width: 761px) and (max-width: 1000px) and (orientation: portrait) {
-  .intro h1 {
+  .intro .hero-title {
     font-size: 11.3vw;
   }
   .theatre .freeze img {

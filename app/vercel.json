@@ -1,11 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "bun --version",
+  "installCommand": "cd site/metrics && bun install --frozen-lockfile --ignore-scripts",
   "buildCommand": "bun scripts/build-site.mjs",
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/:path(.*)", "has": [{ "type": "host", "value": "www.boldtake.studio" }], "destination": "https://boldtake.studio/:path", "permanent": true },
+    { "source": "/:path(.*)", "has": [{ "type": "host", "value": "boldtake-studio.vercel.app" }], "destination": "https://boldtake.studio/:path", "permanent": true },
     { "source": "/app", "destination": "/", "permanent": true },
     { "source": "/app/:path(.*)", "destination": "/", "permanent": true },
     { "source": "/assets/films/:file", "destination": "/media/films/:file", "permanent": true },
